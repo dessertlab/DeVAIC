@@ -37,9 +37,9 @@ standard_rule () {
 
             #echo "Exclusion patterns: $pattern_not_list"
 
-            # Use ';;' as the delimiter
-            #IFS=';;' read -ra fragments <<< "$PATTERNNOTS"
-            IFS=';;' read -ra fragments <<< "$pattern_not_list"
+            # The delimiter is the one used by loader.sh. (With ';' or ';;' the list was split at
+            # every ';', also inside of an exclusion pattern)
+            IFS=$'\x1f' read -ra fragments <<< "$pattern_not_list"
             
             # Remove empty fragments
             local non_empty=()

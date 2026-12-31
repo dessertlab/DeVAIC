@@ -14,7 +14,8 @@ convert_to_inline() {
 remove_comments () {
     local file="$1"
     echo -e "${BLUE}[PREPRO]${NC} Removing comments from the input file ...${NC}"
-    python3 "$SCRIPT_DIR/remove_comments.py" "$file"
+    # With --multi every line is a snippet: only the comment has to go, not the rest of the line
+    python3 "$SCRIPT_DIR/remove_comments.py" "$file" $([[ $MULTI == true ]] && echo --multi)
     echo -e "${GREEN}\t Comments removed!${NC}"
 }
 

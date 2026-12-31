@@ -20,7 +20,10 @@ load_rule_from_json() {
         local pattern=$(jq -r ".[$i].pattern" "$json_file")
         PATTERNS+=("$pattern")
 
-        local pattern_not=$(jq -r '(.['"$i"'].pattern_not // []) | if length == 0 then "NULL" else join(";") end' "$json_file")
+        # The exclusion patterns are regexes: any printable character, such as ';', may be part
+        # of them. They are joined with a control character (unit separator), see detector.sh.
+        # Nothing if there are none ("NULL" would be a pattern, found in "a TEXT NOT NULL")
+        local pattern_not=$(jq -r '(.['"$i"'].pattern_not // []) | join("\u001f")' "$json_file")
         PATTERNNOTS+=("$pattern_not")
 
         local find_var=$(jq -r '(.['"$i"'].find_var // "NULL")' "$json_file")
