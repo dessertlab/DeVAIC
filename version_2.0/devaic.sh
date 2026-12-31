@@ -191,8 +191,10 @@ echo -e "\n${BLUE}--------------------------------------------------------------
 
 START_PREPROCESS=$(date +%s.%N)
 
+remove_comments "$TMP_FILENAME"
+
 # Avoid some processing if the input is already in the correct format
-[[ $MULTI == false ]]  && remove_comments "$TMP_FILENAME" && convert_to_inline "$TMP_FILENAME"
+[[ $MULTI == false ]] && convert_to_inline "$TMP_FILENAME"
 
 # Run the preprocessing script
 run_preprocessing
